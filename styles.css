@@ -1,0 +1,130 @@
+/* 1. Colores y valores globales */
+:root {
+      color-scheme: light;
+      --paper: #f5f5f2;
+      --card: #fff;
+      --ink: #22241f;
+      --muted: #7e8179;
+      --line: #e7e8e2;
+      --green: #365b48;
+      --green-dark: #284638;
+      --soft-green: #eaf0e9;
+      --orange: #e7a66d;
+      --shadow: 0 18px 50px rgb(34 36 31 / 6%);
+    }
+/* 2. Base y elementos generales */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+/* 3. Encabezado */
+    .topbar {
+      height: 76px;
+      padding: 0 clamp(22px, 6vw, 88px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e9eae5;
+      background: rgb(255 255 255 / 50%);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
+    .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: white; background: var(--green); }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .top-note { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+    .status-dot { width: 7px; height: 7px; background: #7da486; border-radius: 50%; }
+/* 4. Presentación y distribución */
+    main { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 62px 0 80px; }
+    .intro { margin-bottom: 34px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.7px; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 19px; height: 1px; background: var(--green); }
+    h1 { margin: 11px 0 7px; font-size: clamp(37px, 5vw, 54px); line-height: 1.08; letter-spacing: -2.7px; font-weight: 690; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+    .panel { background: var(--card); border: 1px solid #ecece7; border-radius: 18px; box-shadow: var(--shadow); }
+    .events-panel { min-height: 340px; padding: 25px 27px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 21px; border-bottom: 1px solid var(--line); }
+    .panel-title { margin: 0; font-size: 17px; letter-spacing: -.35px; }
+    .count { display: inline-grid; min-width: 25px; height: 25px; padding: 0 7px; place-items: center; border-radius: 99px; background: var(--soft-green); color: var(--green); font-size: 12px; font-weight: 700; }
+    .today { color: var(--muted); font-size: 12px; }
+/* 5. Lista de eventos */
+    .event-list { margin: 0; padding: 0; list-style: none; }
+    .event-item { display: grid; grid-template-columns: 56px 3px minmax(0, 1fr) auto; gap: 15px; align-items: stretch; padding: 19px 0; border-bottom: 1px solid var(--line); animation: arrive .25s ease-out; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .event-date { padding-top: 2px; text-align: center; }
+    .event-day { display: block; font-size: 23px; line-height: 1; font-weight: 680; letter-spacing: -1px; }
+    .event-month { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .event-rule { width: 3px; border-radius: 5px; background: var(--event-color, var(--green)); }
+    .event-name { margin: 0; font-size: 14px; font-weight: 680; line-height: 1.4; overflow-wrap: anywhere; }
+    .event-detail { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .event-time { margin-top: 7px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .delete-btn { align-self: start; padding: 5px; border: 0; border-radius: 7px; color: #a2a49d; background: transparent; }
+    .delete-btn:hover { color: #a64138; background: #fcf0ee; }
+    .delete-btn svg { display: block; width: 16px; height: 16px; }
+    .empty { display: flex; min-height: 250px; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); text-align: center; }
+    .empty-icon { display: grid; width: 52px; height: 52px; margin-bottom: 15px; place-items: center; border-radius: 16px; background: var(--soft-green); color: var(--green); }
+    .empty-icon svg { width: 24px; height: 24px; }
+    .empty strong { margin-bottom: 6px; color: var(--ink); font-size: 14px; }
+    .empty span { font-size: 12px; }
+/* 6. Formulario */
+    .form-panel { padding: 24px; }
+    .form-heading { margin: 0 0 5px; font-size: 17px; letter-spacing: -.35px; }
+    .form-caption { margin: 0 0 22px; color: var(--muted); font-size: 12px; }
+    .field { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 7px; color: #565951; font-size: 11px; font-weight: 700; }
+    input, textarea, select { width: 100%; border: 1px solid #e5e6df; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+    input, select { height: 42px; padding: 0 12px; }
+    textarea { min-height: 77px; padding: 10px 12px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: #7d9b87; box-shadow: 0 0 0 3px rgb(54 91 72 / 9%); }
+    input::placeholder, textarea::placeholder { color: #b2b4ad; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .submit-btn { display: flex; width: 100%; height: 44px; margin-top: 5px; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 9px; background: var(--green); color: white; font-size: 13px; font-weight: 700; transition: background .15s, transform .15s; }
+    .submit-btn:hover { background: var(--green-dark); }
+    .submit-btn:active { transform: scale(.99); }
+    .submit-btn svg { width: 16px; height: 16px; }
+    .storage-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 15px 0 0; color: #969990; font-size: 10px; }
+    .storage-note svg { width: 13px; height: 13px; }
+/* 7. Diseño adaptable */
+    @media (max-width: 760px) {
+      main { padding-top: 43px; }
+      .layout { grid-template-columns: 1fr; }
+      .form-panel { grid-row: 1; }
+      .events-panel { min-height: 260px; }
+    }
+    @media (max-width: 420px) {
+      .topbar { height: 64px; padding: 0 20px; }
+      .top-note { font-size: 11px; }
+      main { width: calc(100% - 30px); }
+      .events-panel { padding: 20px 17px; }
+      .form-panel { padding: 20px; }
+      .event-item { grid-template-columns: 44px 3px minmax(0, 1fr) auto; gap: 10px; }
+    }
+/* Lista debajo del formulario y acciones por evento. */
+.layout { grid-template-columns: minmax(0, 1fr); }
+.form-panel { grid-row: auto; }
+.events-panel { min-height: 220px; }
+.events-title { display: flex; align-items: center; gap: 10px; }
+.event-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.event-name { min-width: 0; }
+.event-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; }
+.icon-btn { display: grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 0; border-radius: 8px; color: #85877f; background: transparent; }
+.icon-btn:hover { background: var(--soft-green); color: var(--green); }
+.icon-btn.delete-btn:hover { color: #a64138; background: #fcf0ee; }
+.icon-btn svg { width: 17px; height: 17px; }
+.edit-input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #7d9b87; border-radius: 9px; outline: none; color: var(--ink); font: inherit; box-shadow: 0 0 0 3px rgb(54 91 72 / 9%); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+}
+.empty[hidden] { display: none; }
+.drag-handle { display: grid; flex: 0 0 30px; width: 30px; height: 34px; padding: 0; place-items: center; border: 0; border-radius: 7px; color: #a2a49d; background: transparent; cursor: grab; touch-action: none; }
+.drag-handle:hover, .drag-handle:focus-visible { color: var(--green); background: var(--soft-green); outline: none; }
+.drag-handle:active { cursor: grabbing; }
+.drag-handle svg { width: 17px; height: 20px; }
+.event-item.is-dragging { opacity: .45; }
+.event-item.drop-target { border-top: 2px solid var(--green); }
